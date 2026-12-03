@@ -20,6 +20,7 @@ import static eu.softpol.lib.jgpio.internal.ArgCheck.checkNonNull;
 import static eu.softpol.lib.jgpio.internal.FFMUtil.isNull;
 import static eu.softpol.lib.jgpio.internal.FFMUtil.toNonNullString;
 import static eu.softpol.lib.jgpio.internal.FFMUtil.toNullableString;
+import static eu.softpol.lib.jgpio.internal.LibDiscovery.LIBGPIOD_V1;
 import static eu.softpol.lib.jgpio.internal.LibDiscovery.tryToInitLibrary;
 
 import eu.softpol.lib.jgpio.Chip;
@@ -35,7 +36,7 @@ import org.jspecify.annotations.Nullable;
 public class GpiodJgpio implements Jgpio {
 
   public GpiodJgpio() {
-    tryToInitLibrary(gpiod_h.class, "gpiod");
+    tryToInitLibrary(gpiod_h.class, LIBGPIOD_V1);
   }
 
   @Override

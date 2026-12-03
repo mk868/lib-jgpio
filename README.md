@@ -95,9 +95,7 @@ Install the libgpiod runtime library and CLI tools on the embedded device.
 On Debian/Ubuntu:
 
 ```shell
-apt install gpiod libgpiod2
-# or
-# apt install gpiod libgpiod
+apt install gpiod
 ```
 
 ### GPIO permissions
@@ -146,42 +144,23 @@ After restart, try to call the `gpioinfo` command to verify access.
 
 ### Loading libgpiod
 
-By default, JVM looks for libraries in directories defined in the `java.library.path` property.  
-You can list these directories using the following command:
+JGPIO opens the runtime library with the system dynamic linker (`dlopen`), the same way a C
+program does. It looks for:
+
+* `libgpiod.so.3` - libgpiod v2, preferred,
+* `libgpiod.so.2` - libgpiod v1, used when v2 is not installed.
+
+To check which of them the dynamic linker can find:
 
 ```shell
-echo 'System.getProperty("java.library.path")' | jshell --feedback concise
+ldconfig -p | grep libgpiod
 ```
 
-Sample output:
-
-```
-jshell> $1 ==> "/usr/java/packages/lib:/usr/lib64:/lib64:/lib:/usr/lib"
-```
-
-To quickly get started, you can create a link to the `libgpiod.so` file in one of these directories:
+If the library is installed outside the standard directories, point `LD_LIBRARY_PATH` to its
+directory:
 
 ```shell
-mkdir -p /usr/java/packages/lib
-# to show the library location use:
-#   ldconfig -p | grep libgpiod.so
-ln -s /lib/aarch64-linux-gnu/libgpiod.so.3 /usr/java/packages/lib/libgpiod.so
-```
-
-If your device provides only the legacy library, use `.so.2` instead:
-
-```shell
-ln -s /lib/aarch64-linux-gnu/libgpiod.so.2 /usr/java/packages/lib/libgpiod.so
-```
-
-#### Extra: `LD_LIBRARY_PATH`
-
-Your system may require you to specify the library directory in the `LD_LIBRARY_PATH` environment
-variable.  
-This can be done as follows:
-
-```shell
-export LD_LIBRARY_PATH=/usr/java/packages/lib
+export LD_LIBRARY_PATH=/opt/libgpiod/lib
 ```
 
 ## GraalVM Native Image
@@ -198,7 +177,7 @@ native-image --enable-native-access=ALL-UNNAMED -cp app.jar:jgpio.jar com.exampl
 
 On the module path use `--enable-native-access=eu.softpol.lib.jgpio` instead.
 
-The native executable doesn't use `java.library.path` - `libgpiod.so` must be found by the system
-dynamic linker, e.g. installed by the `libgpiod-dev` package or pointed to with `LD_LIBRARY_PATH`.
+The native executable loads libgpiod the same way as the JVM, see
+[Loading libgpiod](#loading-libgpiod).
 
 For a complete Maven setup, see [examples/native-image](examples/native-image/README.md).

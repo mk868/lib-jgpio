@@ -33,19 +33,8 @@ The build options are set in the `native` profile in [pom.xml](pom.xml):
 
 ## How to run
 
-The native executable doesn't use `java.library.path`, `libgpiod.so` must be found by the system
-dynamic linker. Install the `libgpiod-dev` package, which provides it:
-
-```
-apt install libgpiod-dev
-```
-
-Or point `LD_LIBRARY_PATH` to the directory with the link created
-in [Loading libgpiod](../../README.md#loading-libgpiod):
-
-```
-export LD_LIBRARY_PATH=/usr/java/packages/lib
-```
+Install the libgpiod runtime library, see [Install libgpiod](../../README.md#install-libgpiod)
+and [Loading libgpiod](../../README.md#loading-libgpiod).
 
 Connect the LED as in the [Blink](../basics/README.md#blink) example, then run:
 

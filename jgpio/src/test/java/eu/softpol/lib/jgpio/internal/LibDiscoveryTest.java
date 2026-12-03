@@ -15,10 +15,12 @@
  */
 package eu.softpol.lib.jgpio.internal;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import eu.softpol.lib.jgpio.JgpioException;
+import eu.softpol.lib.jgpio.internal.LibDiscovery.LibgpiodVersion;
 import eu.softpol.lib.jgpio.internal.testdata.foobar_h;
 import eu.softpol.lib.jgpio.internal.testdata.zip_h;
 import org.junit.jupiter.api.Test;
@@ -47,26 +49,27 @@ class LibDiscoveryTest {
         .isInstanceOf(JgpioException.class);
   }
 
-  @Test
-  void detectVersion_throwWhenCannotOpenLibrary() {
-    // GIVEN
-    var libName = "foobar"; // libfoobar.so doesn't exist, cannot be loaded
+  private static final String EXISTING_LIB = System.mapLibraryName("zip"); // part of the JDK
+  private static final String MISSING_LIB = System.mapLibraryName("foobar");
 
-    // WHEN-THEN
-    assertThatThrownBy(() -> LibDiscovery.detectVersion(libName))
-        .isInstanceOf(JgpioException.class)
-        .hasMessage("Cannot open foobar library")
-        .hasCauseInstanceOf(IllegalArgumentException.class);
+  @Test
+  void detectVersion_prefersV2() {
+    assertThat(LibDiscovery.detectVersion(EXISTING_LIB, EXISTING_LIB))
+        .isEqualTo(LibgpiodVersion.V2);
   }
 
   @Test
-  void detectVersion_throwWhenVersionNotSupported() {
-    // GIVEN
-    var libName = "zip"; // libzip.so is a part of the JDK, doesn't export libgpiod symbols
+  void detectVersion_fallsBackToV1() {
+    assertThat(LibDiscovery.detectVersion(MISSING_LIB, EXISTING_LIB))
+        .isEqualTo(LibgpiodVersion.V1);
+  }
 
-    // WHEN-THEN
-    assertThatThrownBy(() -> LibDiscovery.detectVersion(libName))
+  @Test
+  void detectVersion_throwWhenCannotOpenLibrary() {
+    assertThatThrownBy(() -> LibDiscovery.detectVersion(MISSING_LIB, MISSING_LIB))
         .isInstanceOf(JgpioException.class)
-        .hasMessageStartingWith("Unsupported zip library version");
+        .hasMessageStartingWith("Cannot open " + MISSING_LIB + " (libgpiod v2) nor "
+                                + MISSING_LIB + " (libgpiod v1)")
+        .hasCauseInstanceOf(IllegalArgumentException.class);
   }
 }

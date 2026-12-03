@@ -148,7 +148,7 @@
               <commandlineArgs>
                 --target-package ${jextract.package}.libgpiod
                 --output "${generated.sources.directory}"
-                --library "gpiod"
+                --library ":libgpiod.so.2"
                 "@${project.basedir}/src/jextract/libgpiod-v1-includes.txt"
                 "${project.basedir}/../libgpiod/include/gpiod.h"
               </commandlineArgs>
@@ -165,7 +165,7 @@
               <commandlineArgs>
                 --target-package ${jextract.package}.libgpiod2
                 --output "${generated.sources.directory}"
-                --library "gpiod"
+                --library ":libgpiod.so.3"
                 "@${project.basedir}/src/jextract/libgpiod-v2-includes.txt"
                 "${project.basedir}/../libgpiod2/include/gpiod.h"
               </commandlineArgs>
