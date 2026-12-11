@@ -40,7 +40,7 @@ public class GpiodLineInputSession extends GpiodLineSession implements LineInput
     var bias = inputMode.bias();
 
     try (var arena = Arena.ofConfined()) {
-      var consumerPtr = arena.allocateFrom(consumer, StandardCharsets.US_ASCII);
+      var consumerPtr = arena.allocateFrom(consumer, StandardCharsets.UTF_8);
 
       int res;
       if (bias == null) {

@@ -65,7 +65,7 @@ public abstract class Gpiod2LineSession implements Closeable {
         throw new JgpioException("JGPIO line request failed: cannot allocate request config");
       }
 
-      var consumerPtr = arena.allocateFrom(consumer, StandardCharsets.US_ASCII);
+      var consumerPtr = arena.allocateFrom(consumer, StandardCharsets.UTF_8);
       gpiod_h.gpiod_request_config_set_consumer(reqCfgPtr, consumerPtr);
 
       settingsPtr = gpiod_h.gpiod_line_settings_new();
