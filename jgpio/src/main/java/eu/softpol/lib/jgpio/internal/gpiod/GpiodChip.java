@@ -43,7 +43,7 @@ public class GpiodChip implements Chip {
 
   public static GpiodChip openByName(String name) {
     try (var arena = Arena.ofConfined()) {
-      var namePtr = arena.allocateFrom(name, StandardCharsets.US_ASCII);
+      var namePtr = arena.allocateFrom(name, StandardCharsets.UTF_8);
       var chipPtr = gpiod_h.gpiod_chip_open_by_name(namePtr);
       if (isNull(chipPtr)) {
         throw JgpioExceptions.chipOpenFailedByName(name);
@@ -62,7 +62,7 @@ public class GpiodChip implements Chip {
 
   public static GpiodChip openByLabel(String label) {
     try (var arena = Arena.ofConfined()) {
-      var labelPtr = arena.allocateFrom(label, StandardCharsets.US_ASCII);
+      var labelPtr = arena.allocateFrom(label, StandardCharsets.UTF_8);
       var chipPtr = gpiod_h.gpiod_chip_open_by_label(labelPtr);
       if (isNull(chipPtr)) {
         throw JgpioExceptions.chipOpenFailedByLabel(label);
@@ -73,7 +73,7 @@ public class GpiodChip implements Chip {
 
   public static GpiodChip openByPath(Path path) {
     try (var arena = Arena.ofConfined()) {
-      var pathPtr = arena.allocateFrom(path.toAbsolutePath().toString(), StandardCharsets.US_ASCII);
+      var pathPtr = arena.allocateFrom(path.toAbsolutePath().toString(), StandardCharsets.UTF_8);
       var chipPtr = gpiod_h.gpiod_chip_open(pathPtr);
       if (isNull(chipPtr)) {
         throw JgpioExceptions.chipOpenFailedByPath(path);
@@ -116,7 +116,7 @@ public class GpiodChip implements Chip {
     checkNonNull(name, "name");
     throwWhenChipClosed();
     try (var arena = Arena.ofConfined()) {
-      var namePtr = arena.allocateFrom(name, StandardCharsets.US_ASCII);
+      var namePtr = arena.allocateFrom(name, StandardCharsets.UTF_8);
       var linePtr = gpiod_h.gpiod_chip_find_line(chipPtr, namePtr);
       if (isNull(linePtr)) {
         return Optional.empty();

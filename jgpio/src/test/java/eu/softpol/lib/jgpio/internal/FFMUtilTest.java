@@ -39,7 +39,7 @@ class FFMUtilTest {
   void toNonNullString_returnsNonNullString() {
     // GIVEN
     var arena = Arena.ofAuto();
-    var stringPtr = arena.allocateFrom("string", StandardCharsets.US_ASCII);
+    var stringPtr = arena.allocateFrom("string", StandardCharsets.UTF_8);
 
     // WHEN
     var result = FFMUtil.toNonNullString(stringPtr);
@@ -66,7 +66,7 @@ class FFMUtilTest {
   void toNullableString_returnsString() {
     // GIVEN
     var arena = Arena.ofAuto();
-    var stringPtr = arena.allocateFrom("string", StandardCharsets.US_ASCII);
+    var stringPtr = arena.allocateFrom("string", StandardCharsets.UTF_8);
 
     // WHEN
     var result = FFMUtil.toNullableString(stringPtr);
@@ -74,6 +74,20 @@ class FFMUtilTest {
     // THEN
     assertThat(result)
         .isEqualTo("string");
+  }
+
+  @Test
+  void toNullableString_decodesUtf8() {
+    // GIVEN: e.g. a consumer name set by another process
+    var arena = Arena.ofAuto();
+    var stringPtr = arena.allocateFrom("źródło", StandardCharsets.UTF_8);
+
+    // WHEN
+    var result = FFMUtil.toNullableString(stringPtr);
+
+    // THEN
+    assertThat(result)
+        .isEqualTo("źródło");
   }
 
   @Test
@@ -93,7 +107,7 @@ class FFMUtilTest {
   void isNull_returnsFalseForNonNullAddress() {
     // GIVEN
     var arena = Arena.ofAuto();
-    var ptr = arena.allocateFrom("string", StandardCharsets.US_ASCII);
+    var ptr = arena.allocateFrom("string", StandardCharsets.UTF_8);
 
     // WHEN
     var result = FFMUtil.isNull(ptr);

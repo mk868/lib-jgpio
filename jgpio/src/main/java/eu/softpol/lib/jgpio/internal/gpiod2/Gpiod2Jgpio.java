@@ -95,7 +95,7 @@ public class Gpiod2Jgpio implements Jgpio {
 
     for (var path : gpiochipList) {
       try (var arena = Arena.ofConfined()) {
-        var pathPtr = arena.allocateFrom(path.toString(), StandardCharsets.US_ASCII);
+        var pathPtr = arena.allocateFrom(path.toString(), StandardCharsets.UTF_8);
         if (!gpiod_h.gpiod_is_gpiochip_device(pathPtr)) {
           continue;
         }

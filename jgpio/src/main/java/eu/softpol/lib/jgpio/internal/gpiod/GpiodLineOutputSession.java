@@ -41,7 +41,7 @@ public class GpiodLineOutputSession extends GpiodLineSession implements LineOutp
     var initialVal = toValue(Boolean.TRUE.equals(outputMode.initialValue()));
 
     try (var arena = Arena.ofConfined()) {
-      var consumerPtr = arena.allocateFrom(consumer, StandardCharsets.US_ASCII);
+      var consumerPtr = arena.allocateFrom(consumer, StandardCharsets.UTF_8);
 
       int res;
       if (driveMode == null) {

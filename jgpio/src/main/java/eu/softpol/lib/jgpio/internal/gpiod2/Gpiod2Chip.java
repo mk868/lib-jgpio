@@ -48,7 +48,7 @@ public class Gpiod2Chip implements Chip {
 
   public static Gpiod2Chip openByPath(Path path) {
     try (var arena = Arena.ofConfined()) {
-      var pathPtr = arena.allocateFrom(path.toAbsolutePath().toString(), StandardCharsets.US_ASCII);
+      var pathPtr = arena.allocateFrom(path.toAbsolutePath().toString(), StandardCharsets.UTF_8);
       var chipPtr = gpiod_h.gpiod_chip_open(pathPtr);
       if (isNull(chipPtr)) {
         throw JgpioExceptions.chipOpenFailedByPath(path);
@@ -95,7 +95,7 @@ public class Gpiod2Chip implements Chip {
     checkNonNull(name, "name");
     throwWhenChipClosed();
     try (var arena = Arena.ofConfined()) {
-      var namePtr = arena.allocateFrom(name, StandardCharsets.US_ASCII);
+      var namePtr = arena.allocateFrom(name, StandardCharsets.UTF_8);
       var offset = gpiod_h.gpiod_chip_get_line_offset_from_name(chipPtr, namePtr);
       if (offset < 0) {
         return Optional.empty();

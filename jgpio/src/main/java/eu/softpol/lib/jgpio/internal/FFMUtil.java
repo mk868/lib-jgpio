@@ -34,7 +34,7 @@ public class FFMUtil {
     if (isNull(memorySegment)) {
       return null;
     }
-    return memorySegment.getString(0, StandardCharsets.US_ASCII);
+    return memorySegment.getString(0, StandardCharsets.UTF_8);
   }
 
   public static boolean isNull(MemorySegment memorySegment) {
