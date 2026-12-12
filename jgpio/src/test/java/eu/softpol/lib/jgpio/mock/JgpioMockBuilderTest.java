@@ -44,6 +44,42 @@ public class JgpioMockBuilderTest {
     }
 
     @Nested
+    class Version {
+
+      @Test
+      void defaultsToMock() {
+        // GIVEN
+        JgpioMock jgpio = JgpioMock.builder()
+            .build();
+
+        // WHEN-THEN
+        assertThat(jgpio.jgpio().version()).isEqualTo("mock");
+      }
+
+      @Test
+      void returnsConfiguredVersion() {
+        // GIVEN
+        JgpioMock jgpio = JgpioMock.builder()
+            .version("2.2.4")
+            .build();
+
+        // WHEN-THEN
+        assertThat(jgpio.jgpio().version()).isEqualTo("2.2.4");
+      }
+
+      @Test
+      void returnsNullWhenConfiguredAsNull() {
+        // GIVEN
+        JgpioMock jgpio = JgpioMock.builder()
+            .version(null)
+            .build();
+
+        // WHEN-THEN
+        assertThat(jgpio.jgpio().version()).isNull();
+      }
+    }
+
+    @Nested
     class DuplicateChips {
 
       @Test

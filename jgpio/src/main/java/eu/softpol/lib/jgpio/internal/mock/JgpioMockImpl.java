@@ -21,15 +21,16 @@ import eu.softpol.lib.jgpio.Jgpio;
 import eu.softpol.lib.jgpio.mock.ChipProbe;
 import eu.softpol.lib.jgpio.mock.JgpioMock;
 import java.util.List;
+import org.jspecify.annotations.Nullable;
 
 public class JgpioMockImpl implements JgpioMock {
 
   private final List<MockChipProbe> chips;
   private final MockJgpio jgpio;
 
-  public JgpioMockImpl(List<MockChipProbe> chips) {
+  public JgpioMockImpl(List<MockChipProbe> chips, @Nullable String version) {
     this.chips = List.copyOf(chips);
-    this.jgpio = new MockJgpio(this.chips);
+    this.jgpio = new MockJgpio(this.chips, version);
   }
 
   @Override

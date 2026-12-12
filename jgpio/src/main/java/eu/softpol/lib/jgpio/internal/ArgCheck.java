@@ -17,7 +17,7 @@ package eu.softpol.lib.jgpio.internal;
 
 import org.jspecify.annotations.Nullable;
 
-public class ArgCheck {
+public final class ArgCheck {
 
   private ArgCheck() {
   }

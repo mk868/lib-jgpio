@@ -20,17 +20,29 @@ package eu.softpol.lib.jgpio.mock;
 /// Unlike [eu.softpol.lib.jgpio.Chip], this object is not affected by closing the chip.
 public interface ChipProbe {
 
+  /// Returns the chip name.
+  ///
+  /// @return the name, e.g. `gpiochip0`
   String name();
 
+  /// Returns the chip label.
+  ///
+  /// @return the label, e.g. `pinctrl-rp1`, empty if none was configured
   String label();
 
   /// Returns the probe of the line with the given offset.
   ///
+  /// Offsets below the highest configured one exist as unnamed lines, like on a real chip.
+  ///
+  /// @param offset the line offset
+  /// @return the line probe
   /// @throws IllegalArgumentException if no such line was configured
   LineProbe line(int offset);
 
   /// Returns the probe of the first line with the given name.
   ///
+  /// @param name the line name, e.g. `GPIO14`
+  /// @return the line probe
   /// @throws IllegalArgumentException if no such line was configured
   LineProbe line(String name);
 }

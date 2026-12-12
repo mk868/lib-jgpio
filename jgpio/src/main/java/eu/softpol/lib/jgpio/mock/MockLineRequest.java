@@ -20,28 +20,55 @@ import static eu.softpol.lib.jgpio.internal.ArgCheck.checkNonNull;
 import eu.softpol.lib.jgpio.mock.MockLineRequest.AsInput;
 import eu.softpol.lib.jgpio.mock.MockLineRequest.AsOutput;
 
+/// A request of a mocked line: its direction and the name of the application that made it.
+///
+/// @see LineProbe#request()
+/// @see LineProbe#setExternallyRequested(MockLineRequest)
 public sealed interface MockLineRequest permits AsInput, AsOutput {
 
+  /// Returns the name of the application that requested the line.
+  ///
+  /// @return the consumer name, e.g. `JGPIO`
   String consumer();
 
+  /// The line is requested as an input.
+  ///
+  /// @param consumer the name of the application that requested the line
   record AsInput(String consumer) implements MockLineRequest {
 
+    /// Creates an input request.
+    ///
+    /// @throws NullPointerException if `consumer` is `null`
     public AsInput {
       checkNonNull(consumer, "consumer");
     }
   }
 
+  /// The line is requested as an output.
+  ///
+  /// @param consumer the name of the application that requested the line
   record AsOutput(String consumer) implements MockLineRequest {
 
+    /// Creates an output request.
+    ///
+    /// @throws NullPointerException if `consumer` is `null`
     public AsOutput {
       checkNonNull(consumer, "consumer");
     }
   }
 
+  /// Creates an input request.
+  ///
+  /// @param consumer the name of the application that requested the line
+  /// @return the request
   static MockLineRequest asInput(String consumer) {
     return new AsInput(consumer);
   }
 
+  /// Creates an output request.
+  ///
+  /// @param consumer the name of the application that requested the line
+  /// @return the request
   static MockLineRequest asOutput(String consumer) {
     return new AsOutput(consumer);
   }

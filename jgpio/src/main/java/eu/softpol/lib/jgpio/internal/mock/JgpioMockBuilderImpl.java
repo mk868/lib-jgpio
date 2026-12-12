@@ -37,6 +37,7 @@ public class JgpioMockBuilderImpl implements JgpioMock.Builder {
   private static final Pattern CHIP_NAME = Pattern.compile("gpiochip(\\d+)");
 
   private final List<MockChipProbe> chips = new ArrayList<>();
+  private @Nullable String version = "mock";
 
   @Override
   public Builder chip(String name, Consumer<ChipBuilder> chipBuilder) {
@@ -70,6 +71,12 @@ public class JgpioMockBuilderImpl implements JgpioMock.Builder {
     return this;
   }
 
+  @Override
+  public Builder version(@Nullable String version) {
+    this.version = version;
+    return this;
+  }
+
   /// Chip names have the form `gpiochipN`, like the device files in `/dev`; `N` is the number used
   /// by [eu.softpol.lib.jgpio.Jgpio#openChipByNumber(int)].
   private static int parseChipNumber(String name) {
@@ -100,7 +107,7 @@ public class JgpioMockBuilderImpl implements JgpioMock.Builder {
 
   @Override
   public JgpioMock build() {
-    return new JgpioMockImpl(chips);
+    return new JgpioMockImpl(chips, version);
   }
 
   private static class ChipBuilderImpl implements JgpioMock.ChipBuilder {
