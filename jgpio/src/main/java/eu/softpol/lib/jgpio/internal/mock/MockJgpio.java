@@ -30,9 +30,11 @@ import org.jspecify.annotations.Nullable;
 public class MockJgpio implements Jgpio {
 
   private final List<MockChipProbe> chips;
+  private final @Nullable String version;
 
-  public MockJgpio(List<MockChipProbe> chips) {
+  public MockJgpio(List<MockChipProbe> chips, @Nullable String version) {
     this.chips = chips;
+    this.version = version;
   }
 
   @Override
@@ -84,6 +86,6 @@ public class MockJgpio implements Jgpio {
 
   @Override
   public @Nullable String version() {
-    return "mock";
+    return version;
   }
 }

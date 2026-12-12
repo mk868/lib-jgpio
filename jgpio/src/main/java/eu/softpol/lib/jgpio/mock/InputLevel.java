@@ -15,8 +15,13 @@
  */
 package eu.softpol.lib.jgpio.mock;
 
+/// The signal applied to a mocked input line, see [LineProbe#setInputLevel(InputLevel)].
 public enum InputLevel {
+  /// Driven high, reads `true`
   HIGH,
+  /// Driven low, reads `false`
   LOW,
+  /// Not driven (floating), the read follows the line's bias: `true` with
+  /// [eu.softpol.lib.jgpio.Bias#PULL_UP], `false` otherwise
   HIGH_IMPEDANCE
 }

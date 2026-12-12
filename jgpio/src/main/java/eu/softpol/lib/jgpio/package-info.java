@@ -13,6 +13,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/// The libgpiod (v1 and v2) bindings for Java.
+///
+/// Start with [Jgpio#getInstance()], which selects the backend for the installed libgpiod.
+/// For tests without hardware, see [eu.softpol.lib.jgpio.mock.JgpioMock].
 @NullMarked
 package eu.softpol.lib.jgpio;
 
